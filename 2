@@ -1,0 +1,46 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int steps;
+    int totalSteps = 0;
+    int targetDays = 0;
+    int highestSteps = -1;
+    int highestDay = 0;
+
+    for (int day = 1; day <= 7; day++)
+    {
+        cout << "Enter steps for day " << day << ": ";
+        cin >> steps;
+
+        while (steps < 0 || steps > 50000)
+        {
+            cout << "Invalid steps! Enter again: ";
+            cin >> steps;
+        }
+
+        totalSteps = totalSteps + steps;
+
+        if (steps >= 10000)
+        {
+            targetDays++;
+        }
+
+        if (steps > highestSteps)
+        {
+            highestSteps = steps;
+            highestDay = day;
+        }
+    }
+
+    double average = totalSteps / 7.0;
+
+    cout << "\nTotal steps: " << totalSteps;
+    cout << "\nDaily average: " << average;
+    cout << "\nDays reaching 10000 steps: " << targetDays;
+    cout << "\nHighest steps: " << highestSteps;
+    cout << "\nDay number: " << highestDay;
+
+    return 0;
+}
