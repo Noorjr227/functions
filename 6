@@ -1,0 +1,53 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    char warning;
+    float GPA, income;
+
+    cout << "Enter disciplinary warning (Y/N): ";
+    cin >> warning;
+
+    cout << "Enter GPA: ";
+    cin >> GPA;
+
+    cout << "Enter family income: ";
+    cin >> income;
+
+    if (warning == 'N')
+    {
+        if (GPA >= 3.5)
+        {
+            if (income <= 600000)
+            {
+                cout << "100% Merit-Need Scholarship";
+            }
+            else
+            {
+                cout << "50% Merit Scholarship";
+            }
+        }
+        else if (GPA > 3.0 && GPA < 3.5)
+        {
+            if (income <= 400000)
+            {
+                cout << "Interest-Free Student Loan";
+            }
+            else
+            {
+                cout << "Standard Fee Scheme Applicable";
+            }
+        }
+        else
+        {
+            cout << "Academic Criteria Not Met";
+        }
+    }
+    else
+    {
+        cout << "Not Eligible due to disciplinary record";
+    }
+
+    return 0;
+}
