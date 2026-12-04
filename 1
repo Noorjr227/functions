@@ -1,0 +1,44 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int units, bill;
+    int totalBill = 0;
+    int expensiveRooms = 0;
+
+    for (int i = 1; i <= 8; i++)
+    {
+        cout << "Enter units for room " << i << ": ";
+        cin >> units;
+
+        while (units < 0)
+        {
+            cout << "Invalid input! Enter again: ";
+            cin >> units;
+        }
+
+        if (units <= 100)
+        {
+            bill = units * 22;
+        }
+        else
+        {
+            bill = (100 * 22) + ((units - 100) * 30);
+        }
+
+        cout << "Bill for room " << i << ": Rs. " << bill << endl;
+
+        totalBill = totalBill + bill;
+
+        if (bill > 3000)
+        {
+            expensiveRooms++;
+        }
+    }
+
+    cout << "\nTotal Bill: Rs. " << totalBill;
+    cout << "\nRooms exceeding Rs. 3000: " << expensiveRooms;
+
+    return 0;
+}
