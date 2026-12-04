@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+int Highest(int a, int b, int c)
+{
+    int highest = a;
+
+    if (b > highest)
+    {
+        highest = b;
+    }
+
+    if (c > highest)
+    {
+        highest = c;
+    }
+
+    return highest;
+}
+
+int main()
+{
+    int a, b, c;
+
+    cout << "Enter three marks: ";
+    cin >> a >> b >> c;
+
+    int result = Highest(a, b, c);
+
+    cout << "Highest mark = " << result;
+
+    return 0;
+}
